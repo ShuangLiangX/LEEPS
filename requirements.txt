@@ -1,0 +1,54 @@
+# LEEPS direct environment dependencies.
+#
+# Versions are based on the working server environment captured for LEEPS
+# (Python 3.10, PyTorch 2.8, and vLLM 0.11). This is a curated direct-
+# dependency list rather than the complete 500+ package pip freeze.
+# FlashAttention is installed separately by prepare.sh because its wheel is
+# tied to Python, PyTorch, CUDA, Linux, and the C++ ABI.
+
+# PyTorch and rollout engines
+torch==2.8.0
+torchvision==0.23.0
+torchaudio==2.8.0
+torchdata==0.11.0
+tensordict==0.8.0
+vllm==0.11.0
+
+# Models, tokenizers, and datasets
+accelerate==1.2.0
+transformers[hf_xet]==4.55.2
+huggingface-hub==0.36.2
+hf-transfer==0.1.8
+datasets==3.1.0
+peft==0.14.0
+numpy==1.26.4
+pandas==2.0.1
+pyarrow==20.0.0
+safetensors==0.4.5
+
+# Distributed training and experiment utilities
+ray[default]==2.48.0
+hydra-core==1.3.2
+omegaconf==2.3.0
+codetiming==1.4.0
+cloudpickle==3.1.0
+dill==0.3.8
+filelock==3.18.0
+# The server freeze recorded packaging through a non-portable Conda file URL,
+# so retain VERL's portable compatibility bound until `pip show packaging`
+# is captured on the server.
+packaging>=20.0
+psutil==6.1.0
+tqdm==4.67.1
+wandb==0.19.11
+
+# Imported by VERL's rollout server path, including synchronous vLLM training
+aiohttp==3.10.10
+cachetools==3.1.1
+fastapi==0.115.4
+openai==1.99.1
+starlette==0.41.2
+uvicorn==0.32.0
+
+# Math rewards and evaluation
+math-verify[antlr4_9_3]==0.9.0

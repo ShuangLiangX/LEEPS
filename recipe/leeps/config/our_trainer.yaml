@@ -1,0 +1,57 @@
+hydra:
+  searchpath:
+    - file://verl/trainer/config
+
+defaults:
+  - ppo_trainer
+  - _self_
+
+data:
+  gen_batch_size: ${data.train_batch_size}
+
+
+reward_model:
+  reward_manager: naive
+  overlong_buffer: 
+    enable: False # We try to avoid forgetting to set enable
+    len: 0
+    penalty_factor: 0.0
+    log: False
+
+algorithm:
+  norm_adv_by_std_in_grpo: True
+  filter_groups:
+    enable: False # We try to avoid forgetting to set enable
+    metric: null # acc / score / seq_reward / seq_final_reward / ...
+    max_num_gen_batches: 0 # Non-positive values mean no upper limit
+    filter_min: 0.0
+    filter_max: 1.0
+
+trainer:
+  project_name: verl-our
+
+
+tasksampler:
+  framework: knn_test1
+  candidate_ratio: 1.0
+  metric: "acc" # acc/score
+  exploit_ratio: 0.85
+  cold_start_steps: 5
+  adaptive_explore: True
+  adaptive_min_explore_ratio: 0.05
+  adaptive_target_non_trivial_ratio: 0.90
+  adaptive_mix_window_steps: 3
+  adaptive_max_explore_ratio: 0.95
+  explore_mode: knn
+  explore_seed: 42
+  knn_k: 64
+  knn_candidate_k: 1024
+  knn_layer_index: -1
+  knn_embedding_batch_size: 16
+  knn_query_chunk_size: 1024
+  knn_device: auto
+  knn_dtype: auto
+  knn_num_gpus: 1
+  knn_cache_path: null
+  knn_force_recompute: False
+  knn_model_path: null

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leeps"
+version = "0.1.0"
+description = "Latent-guided explore-exploit prompt sampling for VERL RLVR training"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["verl*", "recipe*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+verl = [
+  "version/*",
+  "trainer/config/*.yaml",
+  "trainer/runtime_env.yaml",
+]
+"recipe.leeps" = ["config/*.yaml"]

@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*~
+
+# Training/runtime outputs
+outputs/
+checkpoints/
+ray_results/
+wandb/
+*.log
+!results/
+!results/logs/
+!results/logs/**/*.log
+
+# Model and optimizer artifacts
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.whl
+
+# Local datasets and caches
+data/
+datasets/
+dataset/*
+!dataset/prepare_dapo.py
+!dataset/prepare_ood.py
+*.parquet
+*.npy
+*.npz
+knn_test1_neighbors.json
+knn_test1_sampler.json
+
+# Evaluation artifacts
+eval_accuracy.json
+eval_details.json
+eval_ood_accuracy.json
+eval_ood_details.json
+eval_ood_summary.csv
